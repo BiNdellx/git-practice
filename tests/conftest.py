@@ -1,4 +1,7 @@
 import pytest
+from fastapi.testclient import TestClient
+
+from orderlab.api import create_app
 
 
 @pytest.fixture
@@ -9,3 +12,8 @@ def sample_csv(tmp_path):
         encoding="utf-8",
     )
     return path
+
+
+@pytest.fixture
+def client():
+    return TestClient(create_app())
